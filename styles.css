@@ -1,0 +1,472 @@
+/*
+  Name: Yongbi Lee
+  Date: March 31, 2026
+  Section: IAB 6068
+  This is the styles.css file for my hip-hop interest portfolio.
+  Shared across about.html and hiphop.html for a consistent dark, urban look.
+*/
+
+/* ── Google Font: Bebas Neue + Space Mono ── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg:          #0a0a0a;
+  --bg-card:     #111111;
+  --bg-card-alt: #161616;
+  --accent:      #f5c518;
+  --accent-dim:  #c9a100;
+  --text:        #e8e8e8;
+  --text-muted:  #666666;
+  --border:      #2a2a2a;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'Space Mono', monospace;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Noise Overlay (shared texture) ── */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Navbar ── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 4rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.logo-accent {
+  color: var(--accent);
+}
+
+/* Grouped selector: nav-links list + li */
+.nav-links,
+.nav-links li {
+  list-style: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+/* Combinatorial selector: active nav-link */
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent);
+}
+
+/* ── Hero (shared base) ── */
+.hero-about,
+.hero-hiphop {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 4rem 4rem;
+  overflow: hidden;
+}
+
+.hero-about {
+  background: radial-gradient(ellipse at 20% 50%, #1a1200 0%, var(--bg) 60%);
+}
+
+.hero-hiphop {
+  background: radial-gradient(ellipse at 80% 40%, #1a0d00 0%, var(--bg) 60%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 14vw, 13rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+.title-outline {
+  -webkit-text-stroke: 2px var(--text);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 400px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 4rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  writing-mode: vertical-rl;
+  z-index: 2;
+}
+
+/* ── About Grid ── */
+.about-section {
+  padding: 6rem 4rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  background-color: var(--border);
+}
+
+.about-card {
+  background: var(--bg-card);
+  padding: 3rem;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.about-card:hover {
+  background: var(--bg-card-alt);
+}
+
+.about-card--wide {
+  grid-column: 1 / -1;
+}
+
+.card-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.card-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.interest-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.interest-list li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.9rem 2.5rem;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.cta-btn:hover {
+  background: var(--accent-dim);
+  transform: translateX(4px);
+}
+
+/* ── Ticker ── */
+.ticker-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--accent);
+  overflow: hidden;
+  z-index: 2;
+  padding: 0.6rem 0;
+}
+
+.ticker {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ticker-scroll 18s linear infinite;
+}
+
+.ticker span {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: #000;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Elements Section ── */
+.elements-section,
+.artists-section,
+.albums-section,
+.quote-section {
+  padding: 6rem 4rem;
+}
+
+.elements-section {
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  margin-bottom: 3rem;
+}
+
+.elements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.element-card {
+  background: var(--bg-card);
+  padding: 2.5rem 2rem;
+  transition: background 0.3s;
+}
+
+.element-card:hover {
+  background: var(--bg-card-alt);
+}
+
+.element-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.element-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.element-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ── Artists List ── */
+.artists-section {
+  border-top: 1px solid var(--border);
+}
+
+.artists-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.artist-row {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: padding-left 0.3s;
+}
+
+.artist-row:hover {
+  padding-left: 1rem;
+}
+
+.artist-num {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-muted);
+  min-width: 2.5rem;
+}
+
+.artist-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  flex: 1;
+}
+
+.artist-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.25rem 0.75rem;
+}
+
+/* ── Albums Table ── */
+.albums-section {
+  border-top: 1px solid var(--border);
+}
+
+.albums-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.albums-table th,
+.albums-table td {
+  padding: 1.2rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.albums-table thead th {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.albums-table tbody tr {
+  transition: background 0.2s;
+}
+
+.albums-table tbody tr:hover {
+  background: var(--bg-card);
+}
+
+.albums-table td:first-child {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+/* ── Quote ── */
+.quote-section {
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+}
+
+.hiphop-quote {
+  max-width: 700px;
+  text-align: center;
+}
+
+.hiphop-quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  letter-spacing: 0.03em;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+}
+
+.quote-author {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+/* ── Footer ── */
+.site-footer {
+  padding: 2rem 4rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.footer-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}

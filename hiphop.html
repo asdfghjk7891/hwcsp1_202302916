@@ -1,0 +1,158 @@
+<!--
+  Name: Yongbi Lee
+  Date: March 31, 2026
+  Section: IAB 6068
+  This is the hiphop.html page for my hip-hop interest portfolio.
+  It covers the four elements of hip-hop, favorite artists, and notable albums.
+  Linked from about.html.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hip-Hop Culture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <span class="logo">HH<span class="logo-accent">.</span></span>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">ABOUT</a></li>
+          <li><a href="hiphop.html" class="nav-link active">HIP-HOP</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero-hiphop">
+        <div class="noise-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">— EST. 1973, BRONX NY</p>
+          <h1 class="hero-title">HIP<span class="logo-accent">-</span><br /><span class="title-outline">HOP.</span></h1>
+          <p class="hero-sub">Culture. Music. Movement. Life.</p>
+        </div>
+        <div class="ticker-wrap">
+          <div class="ticker">
+            <span>RAP &nbsp;·&nbsp; BREAKDANCE &nbsp;·&nbsp; GRAFFITI &nbsp;·&nbsp; DJ &nbsp;·&nbsp; RAP &nbsp;·&nbsp; BREAKDANCE &nbsp;·&nbsp; GRAFFITI &nbsp;·&nbsp; DJ &nbsp;·&nbsp; RAP &nbsp;·&nbsp; BREAKDANCE &nbsp;·&nbsp; GRAFFITI &nbsp;·&nbsp;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 ELEMENTS -->
+      <section class="elements-section">
+        <h2 class="section-title">THE FOUR ELEMENTS</h2>
+        <div class="elements-grid">
+          <article class="element-card">
+            <span class="element-icon">🎤</span>
+            <h3 class="element-name">MCing</h3>
+            <p class="element-desc">랩은 힙합의 목소리다. 라임과 플로우로 이야기를 전달하는 예술.</p>
+          </article>
+          <article class="element-card">
+            <span class="element-icon">🎧</span>
+            <h3 class="element-name">DJing</h3>
+            <p class="element-desc">턴테이블 위에서 탄생하는 새로운 음악. 비트의 심장.</p>
+          </article>
+          <article class="element-card">
+            <span class="element-icon">💃</span>
+            <h3 class="element-name">B-Boying</h3>
+            <p class="element-desc">몸으로 쓰는 시. 브레이크댄스는 힙합의 움직임이다.</p>
+          </article>
+          <article class="element-card">
+            <span class="element-icon">🖌️</span>
+            <h3 class="element-name">Graffiti</h3>
+            <p class="element-desc">도시의 캔버스에 남기는 흔적. 힙합의 시각 언어.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAVORITE ARTISTS -->
+      <section class="artists-section">
+        <h2 class="section-title">FAVORITE ARTISTS</h2>
+        <div class="artists-list">
+          <div class="artist-row">
+            <span class="artist-num">01</span>
+            <strong class="artist-name">Drake</strong>
+            <span class="artist-tag">CANADA · RAPPER</span>
+          </div>
+          <div class="artist-row">
+            <span class="artist-num">02</span>
+            <strong class="artist-name">SIK-K</strong>
+            <span class="artist-tag">KOREA · RAPPER</span>
+          </div>
+          <div class="artist-row">
+            <span class="artist-num">03</span>
+            <strong class="artist-name">Nujabes</strong>
+            <span class="artist-tag">JAPAN · DJ</span>
+          </div>
+          <div class="artist-row">
+            <span class="artist-num">04</span>
+            <strong class="artist-name">Coogie</strong>
+            <span class="artist-tag">KOREA · RAPPER</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALBUMS TABLE -->
+      <section class="albums-section">
+        <h2 class="section-title">MUST-LISTEN ALBUMS</h2>
+        <table class="albums-table">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Album</th>
+              <th scope="col">Artist</th>
+              <th scope="col">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>Views</td>
+              <td>Drake</td>
+              <td>2016</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td>K-FLIP+</td>
+              <td>SIK-K, Lil Moshpit</td>
+              <td>2025</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td>Modal Soul</td>
+              <td>Nujabes</td>
+              <td>2005</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td>UPSET</td>
+              <td>Coogie</td>
+              <td>2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- QUOTE -->
+      <section class="quote-section">
+        <blockquote class="hiphop-quote">
+          <p>"Hip-hop is the streets. It's truth. It's what people go through every day."</p>
+          <footer class="quote-author">— Grandmaster Flash</footer>
+        </blockquote>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-text">© 2026 — MADE WITH ♥ &amp; BEATS &nbsp;|&nbsp; <a href="index.html" class="footer-link">BACK TO ABOUT</a></p>
+    </footer>
+  </body>
+</html>
